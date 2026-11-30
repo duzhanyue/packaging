@@ -5,6 +5,10 @@ import { SectionHeading, CategoryGrid, CompanyOverview, Workflow, GuideCards, Cu
 import './home.css';
 
 const featuredSlugs = ['bamboo-collection', 'square-dropper', 'jt-288', 'gold-cream-jars', 'foam-bottle', 'jt-252', 'cosmetic-tubes', 'jt-189'];
+function catalogImageSource(image?: string) {
+  if (!image) return '/images/bamboo-collection.png';
+  return image.startsWith('http') || image.startsWith('/') ? image : `/images/${image}`;
+}
 export const dynamic = 'force-dynamic';
 export default async function Home() { const [products, categoryNames] = await Promise.all([getLiveProducts(), getLiveCategoryNames()]); const featured = featuredSlugs.map(slug => products.find(p => p.slug === slug)!).filter(Boolean); return <main id="top" className="home-editorial">
   <section className="hero"><div className="hero-image" /><div className="shell hero-content"><p className="eyebrow"><span className="tiny-star">✳</span> COSMETIC PACKAGING · OEM / ODM SOLUTIONS</p><h1>Good packaging.<br />Great <em>possibilities.</em></h1><p className="hero-description">Glass, plastic and aluminum packaging<br />for beauty and personal care.<br />Standard collections. Custom solutions.</p><Link href="/products" className="button dark">Explore the collection <Arrow /></Link><div className="hero-footnote"><span className="line" /> SPECIFICATION · SAMPLING · PRODUCTION SUPPORT</div></div><div className="shell hero-bottom"><span>PRIMARY PACKAGING FOR BEAUTY & PERSONAL CARE.</span><a href="#collections" className="scroll-link">Explore packaging solutions <span>↓</span></a></div><span className="hero-edition">THE XIECHU EDIT / 01</span></section>
@@ -24,7 +28,7 @@ export default async function Home() { const [products, categoryNames] = await P
     ['Serums & essential oils', 'Essential Oil Bottle', 'square-dropper', 'Glass bottles and dropper configurations.'],
     ['Personal care', 'Foam Bottle', 'foam-bottle', 'Foaming and dispensing packaging formats.'],
     ['Fragrance collections', 'Perfume bottles', 'jt-189', 'Glass fragrance bottles and closure options.'],
-  ].map(([title, category, slug, text]) => <Link href={'/products?category=' + encodeURIComponent(category)} key={title}><img src={'/images/' + products.find(p => p.slug === slug)!.image} alt={title + ' packaging'} loading="lazy" /><div><h3>{title}</h3><p>{text}</p><span>Explore products →</span></div></Link>)}</div></div></section>
+  ].map(([title, category, slug, text]) => { const product = products.find(p => p.slug === slug); return <Link href={'/products?category=' + encodeURIComponent(category)} key={title}><img src={catalogImageSource(product?.image)} alt={title + ' packaging'} loading="lazy" /><div><h3>{title}</h3><p>{text}</p><span>Explore products →</span></div></Link>; })}</div></div></section>
   <section className="ref-section shell"><SectionHeading label="Packaging knowledge" title="Practical guidance for your next project." href="/guides" link="All sourcing guides" /><GuideCards /></section>
   <ProjectCTA />
 </main>; }
