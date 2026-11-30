@@ -6,6 +6,7 @@ type VisitorDayRow = { day: Date; visitorHash: string; ipHash: string | null };
 type TrafficDayRow = { source: string; visits: number };
 type ClickStatRow = { path: string; target: string; clicks: number };
 
+
 function shanghaiDateString(date: Date) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
 }
